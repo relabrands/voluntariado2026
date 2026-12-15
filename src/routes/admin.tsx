@@ -31,7 +31,7 @@ import {
   ExternalLink,
   Palette,
   Check,
-} from 'lucide-react';
+} from '@/lib/icons';
 import { uploadImageFile } from '../lib/upload';
 
 export const Route = createFileRoute('/admin')({
