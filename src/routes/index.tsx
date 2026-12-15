@@ -8,7 +8,7 @@ import {
   Download,
   Play,
   X,
-} from "lucide-react";
+} from "@/lib/icons";
 import {
   usePosts,
   useEvents,
@@ -30,13 +30,23 @@ const DOMINICANA_SOLIDARIA_URL =
 /*  Logo                                                           */
 /* -------------------------------------------------------------- */
 
-function Logo({ dark = false }: { dark?: boolean }) {
+function Logo({
+  dark = false,
+  loading = "eager",
+}: {
+  dark?: boolean;
+  loading?: "eager" | "lazy";
+}) {
   return (
     <a href="#top" className="flex items-center">
       <img
-        src="/logo.png"
+        src="/logo-v1.webp"
         alt="IVY 2026 Logo"
-        className={`h-16 md:h-20 object-contain ${dark ? 'brightness-0 invert' : ''}`}
+        width={534}
+        height={320}
+        loading={loading}
+        decoding="async"
+        className={`h-16 w-auto object-contain md:h-20 ${dark ? "brightness-0 invert" : ""}`}
       />
     </a>
   );
@@ -129,18 +139,45 @@ function Hero() {
     <section id="top" className="relative overflow-hidden">
       {/* Banner image full width */}
       <div className="relative w-full">
-        {/* Desktop Image */}
-        <img
-          src="/hero-banner.png"
-          alt="Campaña Nacional de Promoción del Voluntariado — Transformamos Juntos"
-          className="hidden w-full object-cover md:block"
-        />
-        {/* Mobile Image */}
-        <img
-          src="/hero-banner-mobile.png"
-          alt="Campaña Nacional de Promoción del Voluntariado — Transformamos Juntos"
-          className="block w-full object-cover md:hidden"
-        />
+        {/* One banner per viewport. media on <source> so the other file is not downloaded. */}
+        <picture className="block w-full">
+          <source
+            media="(min-width: 768px)"
+            srcSet="/hero-banner-v1.avif"
+            type="image/avif"
+            width={2560}
+            height={994}
+          />
+          <source
+            media="(min-width: 768px)"
+            srcSet="/hero-banner-v1.webp"
+            type="image/webp"
+            width={2560}
+            height={994}
+          />
+          <source
+            srcSet="/hero-banner-mobile-v1.avif"
+            type="image/avif"
+            width={1600}
+            height={900}
+          />
+          <source
+            srcSet="/hero-banner-mobile-v1.webp"
+            type="image/webp"
+            width={1600}
+            height={900}
+          />
+          <img
+            src="/hero-banner-mobile-v1.webp"
+            alt="Campaña Nacional de Promoción del Voluntariado — Transformamos Juntos"
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="block h-auto w-full object-cover aspect-[1600/900] md:aspect-[2560/994]"
+          />
+        </picture>
         {/* CTA overlay at bottom center — desktop only */}
         <div className="absolute bottom-8 left-0 right-0 hidden justify-center px-6 md:flex">
           <a
@@ -278,11 +315,17 @@ function LeyVoluntariado() {
 
           {/* Right: book image + button */}
           <div className="flex flex-col items-center gap-6 lg:items-end">
-            <img
-              src="/libro.png"
-              alt="Compendio de Voluntariado — Ley Núm. 61-13 y Decreto Núm. 237-22"
-              className="w-full max-w-xs drop-shadow-2xl"
-            />
+            <picture className="block w-full max-w-xs">
+              <source srcSet="/libro-v2.avif" type="image/avif" />
+              <source srcSet="/libro-v2.webp" type="image/webp" />
+              <img
+                src="/libro-v2.webp"
+                alt="Compendio de Voluntariado — Ley Núm. 61-13 y Decreto Núm. 237-22"
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full drop-shadow-2xl"
+              />
+            </picture>
             <a
               href="https://alianzaong.org.do/wp-content/uploads/2026/08/VoluntariadoRD-2026-3.pdf"
               target="_blank"
@@ -323,6 +366,8 @@ function ImpactStoryCard({ m, index }: { m: any; index: number }) {
           src={m.imageUrl}
           alt={m.caption || `Historia de impacto ${index + 1}`}
           onError={() => setImgError(true)}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
@@ -517,7 +562,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto]">
           <div>
-            <Logo dark />
+            <Logo dark loading="lazy" />
             <p className="mt-5 max-w-sm text-sm text-white/60">
               Campaña internacional que conecta voluntarios y ONGs para
               construir comunidades más justas y resilientes.
@@ -832,6 +877,8 @@ function News() {
                 <img
                   src={post.imageUrl}
                   alt={post.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => { e.currentTarget.src = "https://via.placeholder.com/600x400" }}
                 />
