@@ -315,17 +315,15 @@ function LeyVoluntariado() {
 
           {/* Right: book image + button */}
           <div className="flex flex-col items-center gap-6 lg:items-end">
-            <picture>
-              <source srcSet="/libro-v1.avif" type="image/avif" />
-              <source srcSet="/libro-v1.webp" type="image/webp" />
+            <picture className="block w-full max-w-xs">
+              <source srcSet="/libro-v2.avif" type="image/avif" />
+              <source srcSet="/libro-v2.webp" type="image/webp" />
               <img
-                src="/libro-v1.webp"
+                src="/libro-v2.webp"
                 alt="Compendio de Voluntariado — Ley Núm. 61-13 y Decreto Núm. 237-22"
-                width={960}
-                height={540}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full max-w-xs drop-shadow-2xl"
+                className="h-auto w-full drop-shadow-2xl"
               />
             </picture>
             <a
